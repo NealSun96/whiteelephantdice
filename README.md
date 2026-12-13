@@ -1,0 +1,46 @@
+# Gift Shuffle
+
+A Christmas-themed, phone-friendly white elephant gift exchange die. Tap the red 12-faced die or the roll button to animate a roll and reveal one of the 12 actions. Each action has an equal probability; repeated results are allowed.
+
+## Run locally
+
+Requires Node.js 18 or newer. No dependencies or installation needed.
+
+```sh
+npm start
+```
+
+Open http://localhost:4173. To preview on a phone connected to the same Wi-Fi, open `http://YOUR-COMPUTER-LAN-IP:4173` while the server is running (the firewall must allow the connection). Use HTTPS hosting for offline support.
+
+```sh
+npm test
+```
+
+## Publish with GitHub Pages
+
+1. Push these project files to the `main` branch of `NealSun96/whiteelephantdice`.
+2. For GitHub Free, the repository must be public. A qualifying paid plan can use Pages from a private repository.
+3. In the repository, open **Settings → Pages**.
+4. Choose **Deploy from a branch**, select **main** and **/ (root)**, then save.
+5. After deployment, visit https://nealsun96.github.io/whiteelephantdice/.
+
+All paths are relative so the project works at the GitHub Pages repository URL. No build service, API key, backend, external font, or library is required.
+
+On iPhone, open the site in Safari, then use **Share → Add to Home Screen**. On Android, use your browser menu’s **Add to Home screen** or install option. After a successful online visit and service worker installation, the core app is cached for offline use. Browser storage eviction or private browsing can remove this cache.
+
+## Playing
+
+Everyone starts with a gift. Agree on rounds and stealing limits, then take turns rolling. Follow the displayed action. If an action cannot be performed, roll again. The die provides actions; the group manages gifts and turns.
+
+The 12 exact action strings live in `dice.js`. The 3D geometry is a mathematical dodecahedron rendered on a 2D canvas; the selected face settles toward the viewer and matches the result card. Screen readers receive the result, keyboard users can activate either button, and reduced-motion preferences replace the spin with a brief result transition. Vibration is used only where supported.
+
+## Files
+
+- `index.html`, `styles.css`: responsive interface
+- `dice.js`: actions, unbiased random selection, geometry
+- `app.js`: rendering and interaction
+- `manifest.webmanifest`, `icon.svg`, `sw.js`: home-screen metadata and offline cache
+- `scripts/serve.js`: dependency-free development server
+- `tests/dice.test.js`: randomness boundaries and geometric correctness
+
+When changing cached assets, increment the cache version in `sw.js`. Close existing app tabs and reopen to activate an updated worker.
