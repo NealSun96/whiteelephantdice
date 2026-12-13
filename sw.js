@@ -1,4 +1,4 @@
-const CACHE = 'gift-shuffle-v3';
+const CACHE = 'gift-shuffle-christmas-v4';
 const FILES = ['./','./index.html','./styles.css','./app.js','./dice.js','./photos.js','./icon.svg','./manifest.webmanifest',
   './SunniePhoto/IMG_2423.JPG','./SunniePhoto/IMG_2729.jpg','./SunniePhoto/IMG_4168.JPG',
   './SunniePhoto/IMG_4219.JPG','./SunniePhoto/IMG_4293.JPG','./SunniePhoto/IMG_4712.jpeg'];
