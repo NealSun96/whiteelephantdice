@@ -41,6 +41,19 @@ The 12 exact action strings live in `dice.js`. The 3D geometry is a mathematical
 - `app.js`: rendering and interaction
 - `manifest.webmanifest`, `icon.svg`, `sw.js`: home-screen metadata and offline cache
 - `scripts/serve.js`: dependency-free development server
-- `tests/dice.test.js`: randomness boundaries and geometric correctness
+- `tests/`: randomness boundaries, geometric correctness, and all 12 complete roll interactions using a simulated DOM/canvas
+
+## Connect this local checkout
+
+The initial environment allowed `git init` but blocked writes to `.git/config` and outbound Git connections. Files were saved to GitHub through its API instead. To connect this still-uncommitted local checkout, run these commands in a normal terminal in `D:\whiteelephantdice`:
+
+```sh
+git remote add origin https://github.com/NealSun96/whiteelephantdice.git
+git fetch origin
+git reset --mixed origin/main
+git branch --set-upstream-to=origin/main main
+```
+
+The mixed reset aligns the index and branch with GitHub without overwriting the working files. Use these initial setup commands only before making local commits; afterward use your usual Git workflow.
 
 When changing cached assets, increment the cache version in `sw.js`. Close existing app tabs and reopen to activate an updated worker.

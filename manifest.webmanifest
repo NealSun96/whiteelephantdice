@@ -1,0 +1,12 @@
+{
+  "id": "./",
+  "name": "Gift Shuffle · White Elephant Dice",
+  "short_name": "Gift Shuffle",
+  "description": "Twelve sides of Christmas gift exchange chaos.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3e9",
+  "theme_color": "#a82735",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a82735">
+  <meta name="description" content="A little chance. A lot of Christmas chaos. Tap to roll a twelve-sided white elephant gift exchange die.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Gift Shuffle · White Elephant Dice</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Gift Shuffle home"><span class="brand-mark" aria-hidden="true">✳</span> gift shuffle<span class="brand-dot">.</span></a>
+      <span class="edition">THE HOLIDAY EDITION <span aria-hidden="true">✧</span></span>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow"><span></span> WHITE ELEPHANT DICE <span></span></p>
+        <h1 id="title">Let the gifts<br><em>fall where they may.</em></h1>
+        <p class="subtitle">A little chance. A lot of Christmas chaos.</p>
+      </section>
+      <section class="play-area" aria-label="Roll the gift exchange die">
+        <div class="die-stage">
+          <span class="stage-star star-one" aria-hidden="true">✧</span>
+          <span class="stage-star star-two" aria-hidden="true">✦</span>
+          <span class="stage-star star-three" aria-hidden="true">✧</span>
+          <span class="stage-note" aria-hidden="true">a twist on<br>tradition <span>↘</span></span>
+          <button id="die" class="die-button" aria-label="Roll the twelve-sided die"><canvas id="canvas" width="840" height="680" aria-hidden="true"></canvas></button>
+          <p class="tap-hint" id="tap-hint">12 SIDES. ENDLESS SURPRISES.</p>
+        </div>
+        <div class="result-card" id="result-card">
+          <div class="result-top"><span id="result-label">LET’S MIX THINGS UP</span><span id="result-number" aria-hidden="true">✧</span></div>
+          <div class="result-copy" role="status" aria-live="polite" aria-atomic="true"><h2 id="result">Your next move awaits.</h2><p id="result-detail">Gather your people. Grab a gift. Give it a roll.</p></div>
+          <button id="roll" class="roll-button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 2 9 6v9l-9 5-9-5V8Z M3 8l9 5 9-5 M12 13v9 M12 2v11 M3 17l9-4 9 4"/></svg><span id="roll-label">Roll the dice</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+          <p class="roll-help" id="roll-help">Tap the die or the button to play</p>
+        </div>
+      </section>
+      <div class="below-play"><span><i aria-hidden="true"></i> A little holiday mischief, for everyone.</span><span id="roll-count">Ready when you are</span></div>
+      <details class="actions-panel">
+        <summary><span><span class="small-star" aria-hidden="true">✳</span> What’s on the dice?</span><span class="summary-right">12 possibilities <span class="plus" aria-hidden="true">+</span></span></summary>
+        <ol id="actions-list"></ol>
+        <p class="house-note">Your party, your house rules. If an action can’t be played, roll again.</p>
+      </details>
+      <details class="how-panel">
+        <summary>New to the gift shuffle? <span aria-hidden="true">+</span></summary>
+        <p>Everyone starts with a wrapped gift. Take turns rolling, then follow the action. Before you begin, agree on how many rounds to play and any stealing limits. When you’re done, unwrap what’s left and enjoy your gifts!</p>
+        <p>For quick access next time, save this page to your phone’s home screen using your browser’s share or menu button.</p>
+      </details>
+    </main>
+    <footer><span>GOOD COMPANY. UNPREDICTABLE GIFTS.</span><span>Made for a merry little mess. <span aria-hidden="true">✧</span></span></footer>
+  </div>
+  <noscript><p class="noscript">Enable JavaScript to roll the dice.</p></noscript>
+</body>
+</html>

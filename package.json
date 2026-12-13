@@ -1,0 +1,11 @@
+{
+  "name": "whiteelephantdice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A festive, phone-friendly white elephant gift exchange die.",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test"
+  }
+}
