@@ -10,6 +10,8 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
+  <link rel="modulepreload" href="dice.js">
+  <link rel="modulepreload" href="photos.js">
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -40,7 +42,7 @@
     </div>
     <div id="result-card" role="status" aria-live="polite" aria-atomic="true">
       <p id="result">Roll for your next move.</p>
-      <img id="sunnie-photo" alt="Sunnie" width="120" height="144" hidden>
+      <img id="sunnie-photo" alt="Sunnie" width="120" height="144" decoding="async" hidden>
     </div>
   </main>
   <noscript><p>Enable JavaScript to roll the dice.</p></noscript>

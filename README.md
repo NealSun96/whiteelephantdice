@@ -2,6 +2,12 @@
 
 The Christmas scene uses locally bundled CC0 illustrations from Kitbitz / Kits Library, with decorated trees, a wreath, holly, candy canes, a snowman, and snow. See [ASSET-CREDITS.md](ASSET-CREDITS.md) for sources and licensing. Animated snowfall and ornaments respect reduced-motion settings; all decorative layers ignore taps.
 
+## Phone performance
+
+The page uses six small WebP delivery copies (215 KB total, versus 4.57 MB of original JPEGs). Originals remain in `SunniePhoto/`; rebuild delivery copies with `python scripts/optimize-photos.py` using Pillow. Photos load on demand, while offline installation is deferred until after page load. The worker caches a complete version and serves its known files directly from cache; bump its version whenever any cached file changes.
+
+Snowfall animates a composited transform rather than repainting background positions. The dice canvas matches its displayed size, caps resolution at 2x, caches text layout and lighting gradients, and has no per-frame CSS blur. The render-cost test at 320 CSS pixels and 3x device density reduced the backing bitmap from 1,285,200 to 331,520 pixels. These are workload measurements, not a measured phone frame-rate guarantee.
+
 A Christmas-themed, phone-friendly white elephant gift exchange die. A small "Sunnie's Christmas" title sits above the tappable die. Each completed roll shows its action alongside a randomly selected Sunnie photo in the bottom panel. Photo choices are independent of the dice action; repeats are allowed. All 12 actions remain equally likely.
 
 ## Run locally

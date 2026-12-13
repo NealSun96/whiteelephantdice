@@ -35,13 +35,14 @@ body { margin: 0; background: #651b2b; }
 .snowfall {
   position: absolute; inset: -200px 0; pointer-events: none;
   background-image: radial-gradient(circle, #fff 1.5px, transparent 2px), radial-gradient(circle, #fff9db 2px, transparent 3px), radial-gradient(circle, #ffffff99 1px, transparent 2px);
-  background-size: 103px 137px, 191px 211px, 73px 97px;
+  background-size: 200px 200px;
   background-position: 0 0, 43px 67px, 31px 20px;
-  animation: snow-drift 22s linear infinite;
+  will-change: transform;
+  animation: snow-drift 12s linear infinite;
 }
 .snow-near { opacity: .65; z-index: 3; }
-.snow-far { opacity: .25; transform: scale(.7); animation-duration: 38s; animation-direction: reverse; }
-@keyframes snow-drift { from { background-position: 0 0, 43px 67px, 31px 20px; } to { background-position: 103px 274px, 234px 489px, 104px 214px; } }
+.snow-far { display: none; }
+@keyframes snow-drift { from { transform: translate3d(0, -200px, 0); } to { transform: translate3d(0, 0, 0); } }
 .garland { position: absolute; z-index: 3; left: 0; top: 0; width: 100%; height: 160px; overflow: hidden; pointer-events: none; }
 .garland > img { position: absolute; width: clamp(125px, 27vw, 210px); height: 170px; object-fit: contain; top: -80px; filter: drop-shadow(0 7px 5px #061b1888); transform: rotate(85deg); }
 .garland > img:nth-child(1) { left: -60px; top: -58px; transform: rotate(110deg); }
@@ -87,7 +88,7 @@ body { margin: 0; background: #651b2b; }
 #die { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 #die:focus-visible { outline: 3px solid #fff1b9; outline-offset: 4px; }
 #die:disabled { cursor: wait; }
-canvas { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 6px #48132025); }
+canvas { display: block; width: 100%; height: auto; contain: paint; }
 #tap-hint { position: relative; width: fit-content; margin: 12px auto 0; padding: 8px 19px; border: 1px solid #f3d18c; border-radius: 100px; color: #fff5dc; background: #6b1830e8; box-shadow: 0 3px 8px #260d2822; font-size: 15px; text-align: center; }
 #result-card {
   position: relative; width: 100%; min-height: 162px; padding: 24px 20px;

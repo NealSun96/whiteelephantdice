@@ -1,10 +1,10 @@
 export const SUNNIE_PHOTOS = Object.freeze([
-  { src: 'SunniePhoto/IMG_2423.JPG', position: '50% 60%', alt: 'Sunnie at bath time' },
-  { src: 'SunniePhoto/IMG_2729.jpg', position: '40% 50%', alt: 'Sunnie curled up on a chair' },
-  { src: 'SunniePhoto/IMG_4168.JPG', position: '50% 60%', alt: 'Sunnie smiling at bath time' },
-  { src: 'SunniePhoto/IMG_4219.JPG', position: '50% 40%', alt: 'Sunnie snuggled in a blanket' },
-  { src: 'SunniePhoto/IMG_4293.JPG', position: '50% 40%', alt: 'Sunnie looking at the camera' },
-  { src: 'SunniePhoto/IMG_4712.jpeg', position: '65% 65%', alt: 'Sunnie enjoying the outdoors' }
+  { src: 'assets/sunnie/img_2423.webp', position: '50% 60%', alt: 'Sunnie at bath time' },
+  { src: 'assets/sunnie/img_2729.webp', position: '40% 50%', alt: 'Sunnie curled up on a chair' },
+  { src: 'assets/sunnie/img_4168.webp', position: '50% 60%', alt: 'Sunnie smiling at bath time' },
+  { src: 'assets/sunnie/img_4219.webp', position: '50% 40%', alt: 'Sunnie snuggled in a blanket' },
+  { src: 'assets/sunnie/img_4293.webp', position: '50% 40%', alt: 'Sunnie looking at the camera' },
+  { src: 'assets/sunnie/img_4712.webp', position: '65% 65%', alt: 'Sunnie enjoying the outdoors' }
 ]);
 
 // Photos are chosen separately from the die; repeats are allowed.

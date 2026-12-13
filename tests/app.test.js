@@ -17,19 +17,22 @@ test('complete app: all outcomes, animation, repeat-click guard and reduced moti
   for(const match of html.matchAll(/id="([^"]+)"/g))elements.set(match[1],element());
   const get=id=>{assert.ok(elements.has(id),`Element ${id} must exist in index.html`);return elements.get(id);};
   let currentTransform,frontLabels=[];
+  let textMeasurements=0,gradientCreations=0,photoPreloads=0;
   const context=new Proxy({
-    createRadialGradient:()=>({addColorStop(){}}),createLinearGradient:()=>({addColorStop(){}}),
-    measureText:text=>({width:text.length*6}),
+    createRadialGradient:()=>{gradientCreations++;return {addColorStop(){}};},
+    createLinearGradient:()=>{gradientCreations++;return {addColorStop(){}};},
+    measureText:text=>{textMeasurements++;return {width:text.length*6};},
     transform(...values){assert.ok(values.every(Number.isFinite));currentTransform=values;},
     fillText(text){if(currentTransform&&Math.abs(currentTransform[0]-1)<1e-8&&Math.abs(currentTransform[3]-1)<1e-8)frontLabels.push(text);}
   },{get:(target,key)=>target[key]??(()=>{})});
   get('canvas').getContext=()=>context;
+  get('canvas').clientWidth=320;
   let pending=[],clock=0,nextOutcome=0,randomCalls=0;
   const motion={matches:false};
   set('document',{getElementById:get,createElement:element});
-  set('window',{addEventListener(){}});set('devicePixelRatio',2);
+  set('window',{addEventListener(){}});set('devicePixelRatio',3);
   set('matchMedia',()=>motion);set('navigator',{});
-  set('Image',class { src=''; });
+  set('Image',class { constructor(){photoPreloads++;} });
   set('performance',{now:()=>clock});
   set('requestAnimationFrame',callback=>pending.push(callback));
   set('crypto',{getRandomValues:buffer=>{randomCalls++;buffer[0]=nextOutcome;return buffer;}});
@@ -38,6 +41,10 @@ test('complete app: all outcomes, animation, repeat-click guard and reduced moti
   Math.random=()=>{photoCalls++;return (photoIndex+.5)/6;};
   try {
     await import('../app.js');
+    assert.equal(photoPreloads,0,'original photos must not be preloaded on startup');
+    assert.equal(get('canvas').width,640);
+    assert.equal(get('canvas').height,518);
+    const initialMeasurements=textMeasurements,initialGradients=gradientCreations;
     for(let index=0;index<12;index++){
       nextOutcome=index;motion.matches=index%2===1;
       photoIndex=(index+3)%6;
@@ -58,6 +65,8 @@ test('complete app: all outcomes, animation, repeat-click guard and reduced moti
       assert.equal(get('sunnie-photo').style.objectPosition,SUNNIE_PHOTOS[photoIndex].position);
       assert.ok(get('result-card').classes.has('has-photo'));
       assert.ok(frontLabels.includes(String(index+1).padStart(2,'0')),'front-facing die face matches result');
+      assert.equal(textMeasurements,initialMeasurements,'rolls reuse measured face labels');
+      assert.equal(gradientCreations,initialGradients,'rolls reuse lighting gradients');
     }
   }finally{Math.random=originalRandom;for(const [name,descriptor] of previous){if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];}}
 });

@@ -1,17 +1,48 @@
 import { ACTIONS, randomAction, makeDodecahedron, faceOrientation, transform, rotation, multiply, dot } from './dice.js';
-import { SUNNIE_PHOTOS, randomPhoto } from './photos.js';
+import { randomPhoto } from './photos.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('canvas'), ctx = canvas.getContext('2d');
 const die = $('die');
 const photo = $('sunnie-photo');
-// Warm the browser image cache so photos are ready when a roll finishes.
-const photoPreloads = SUNNIE_PHOTOS.map(({src}) => { const image = new Image(); image.src = src; return image; });
 photo.addEventListener('error', () => {
   photo.hidden = true;
   $('result-card').classList.remove('has-photo');
 });
 const geometry = makeDodecahedron();
+// Layout is invariant: measure each face once instead of on every animation frame.
+if(ctx) ctx.font='600 12px Arial';
+for(const [index,face] of geometry.faces.entries()) {
+  face.center=face.normal.map(n=>n*.7946544723);
+  face.label=String(index+1).padStart(2,'0');
+  face.lines=[];
+  let line='';
+  for(const word of ACTIONS[index].replace(/\.$/,'').split(' ')) {
+    const next=line?line+' '+word:word;
+    if(ctx&&ctx.measureText(next).width>97&&line){face.lines.push(line);line=word;}else line=next;
+  }
+  if(line)face.lines.push(line);
+}
+let renderScaleX=1,renderScaleY=1,shadow;
+const faceGradients=[];
+function resizeCanvas() {
+  if(!ctx)return;
+  // Match the displayed size, with a 2x cap rather than a fixed 420px at 3x.
+  const pixelWidth=Math.max(1,Math.round((canvas.clientWidth||420)*Math.min(devicePixelRatio||1,2)));
+  canvas.width=pixelWidth;
+  canvas.height=Math.round(pixelWidth*340/420);
+  renderScaleX=canvas.width/420;renderScaleY=canvas.height/340;
+  ctx.setTransform(renderScaleX,0,0,renderScaleY,0,0);
+  shadow=ctx.createRadialGradient(210,282,1,210,282,105);
+  shadow.addColorStop(0,'rgba(64,32,27,1)');shadow.addColorStop(1,'rgba(64,32,27,0)');
+  faceGradients.length=0;
+  for(let step=0;step<32;step++) {
+    const light=step/31,gradient=ctx.createLinearGradient(0,50,300,300);
+    gradient.addColorStop(0,`rgb(${148+light*55},${23+light*22},${41+light*23})`);
+    gradient.addColorStop(1,`rgb(${119+light*55},${14+light*19},${34+light*18})`);
+    faceGradients.push(gradient);
+  }
+}
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let orientation = multiply(rotation(-.21,.24,-.12), faceOrientation(geometry.faces[2]));
 let rolling = false;
@@ -19,13 +50,9 @@ let rolling = false;
 function draw(matrix, bounce=0) {
   if(!ctx) return;
   const width=420,height=340;
-  const dpr=Math.min(devicePixelRatio||1,3);
-  if(canvas.width!==width*dpr){canvas.width=width*dpr;canvas.height=height*dpr;}
-  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.setTransform(renderScaleX,0,0,renderScaleY,0,0);
   ctx.clearRect(0,0,width,height);
-  const shadow=ctx.createRadialGradient(210,282,1,210,282,105);
-  shadow.addColorStop(0,`rgba(64,32,27,${.2-bounce*.07})`);shadow.addColorStop(1,'rgba(64,32,27,0)');
-  ctx.save();ctx.translate(0,282);ctx.scale(1,.2);ctx.translate(0,-282);ctx.fillStyle=shadow;ctx.fillRect(95,172,230,220);ctx.restore();
+  ctx.save();ctx.globalAlpha=.2-bounce*.07;ctx.translate(0,282);ctx.scale(1,.2);ctx.translate(0,-282);ctx.fillStyle=shadow;ctx.fillRect(95,172,230,220);ctx.restore();
   const scale=126,center=[210,159-bounce*28];
   const project=p=>[center[0]+p[0]*scale,center[1]-p[1]*scale];
   const vertices=geometry.vertices.map(v=>transform(matrix,v));
@@ -34,23 +61,16 @@ function draw(matrix, bounce=0) {
     const points=face.indices.map(i=>project(vertices[i]));
     ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();
     const light=Math.max(0,dot(face.n,[-.35,.5,.75]));
-    const gradient=ctx.createLinearGradient(0,50,300,300);
-    gradient.addColorStop(0,`rgb(${148+light*55},${23+light*22},${41+light*23})`);
-    gradient.addColorStop(1,`rgb(${119+light*55},${14+light*19},${34+light*18})`);
-    ctx.fillStyle=gradient;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='rgba(255,179,156,.35)';ctx.stroke();
+    ctx.fillStyle=faceGradients[Math.min(31,Math.round(light*31))];ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='rgba(255,179,156,.35)';ctx.stroke();
     // Face text is projected in the same plane as its pentagon.
-    const center3=face.normal.map(n=>n*.7946544723);
-    const c=project(transform(matrix,center3));
+    const c=project(transform(matrix,face.center));
     const r=transform(matrix,face.right),u=transform(matrix,face.up);
     ctx.save();ctx.transform(r[0],-r[1],-u[0],u[1],...c);
     ctx.fillStyle='#fff8e9';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.font='11px Georgia';ctx.fillText('✧',0,-39);
     ctx.font='600 12px Arial';
-    const words=ACTIONS[face.index].replace(/\.$/,'').split(' '),lines=[];let line='';
-    for(const word of words){const next=line?line+' '+word:word;if(ctx.measureText(next).width>97&&line){lines.push(line);line=word;}else line=next;}
-    if(line)lines.push(line);
-    lines.forEach((text,i)=>ctx.fillText(text,0,(i-(lines.length-1)/2)*15));
-    ctx.font='9px Arial';ctx.globalAlpha=.7;ctx.fillText(String(face.index+1).padStart(2,'0'),0,39);ctx.restore();
+    face.lines.forEach((text,i)=>ctx.fillText(text,0,(i-(face.lines.length-1)/2)*15));
+    ctx.font='9px Arial';ctx.globalAlpha=.7;ctx.fillText(face.label,0,39);ctx.restore();
   }
 }
 
@@ -81,14 +101,14 @@ function roll(){
   $('tap-hint').textContent='Rolling…';
   const start=performance.now(),duration=reducedMotion.matches?160:1650;
   const original=orientation;
+  const settleStart=multiply(rotation(8.7,11.1,3.2),original);
   function frame(now){
     const t=Math.min(1,(now-start)/duration);
     if(!reducedMotion.matches){
       if(t<.65){const spin=t/.65;orientation=multiply(rotation(spin*8.7,spin*11.1,spin*3.2),original);}
       else {
         // Smoothly settle from the last spinning orientation onto the chosen face.
-        const startMatrix=multiply(rotation(8.7,11.1,3.2),original);
-        orientation=slerpMatrices(startMatrix,target,(t-.65)/.35);
+        orientation=slerpMatrices(settleStart,target,(t-.65)/.35);
       }
       draw(orientation,Math.sin(Math.PI*t)*(1-t));
     }
@@ -113,6 +133,12 @@ function slerpMatrices(a,b,t){
 }
 
 die.addEventListener('click',roll);
+resizeCanvas();
 draw(orientation);
-window.addEventListener('resize',()=>{if(!rolling)draw(orientation);});
-if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+window.addEventListener('resize',()=>{resizeCanvas();if(!rolling)draw(orientation);});
+// Offline caching should not compete with the initial page and artwork downloads.
+if('serviceWorker' in navigator) {
+  const register=()=>navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  const schedule=()=>{if('requestIdleCallback' in window)window.requestIdleCallback(register,{timeout:5000});else setTimeout(register,1500);};
+  if(document.readyState==='complete')schedule();else window.addEventListener('load',schedule,{once:true});
+}
