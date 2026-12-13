@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f7f3e9">
   <meta name="description" content="Tap the die to roll your next white elephant gift exchange action.">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>White Elephant Dice</title>
+  <title>Sunnie's Christmas</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
@@ -14,6 +14,7 @@
 </head>
 <body>
   <main class="game" aria-label="White elephant gift exchange dice">
+    <header class="title-card"><h1>Sunnie's Christmas</h1></header>
     <div class="die-stage">
       <button id="die" aria-label="Roll the twelve-sided die" aria-describedby="tap-hint">
         <canvas id="canvas" width="840" height="680" aria-hidden="true"></canvas>
@@ -22,6 +23,7 @@
     </div>
     <div id="result-card" role="status" aria-live="polite" aria-atomic="true">
       <p id="result">Roll for your next move.</p>
+      <img id="sunnie-photo" alt="Sunnie" width="120" height="144" hidden>
     </div>
   </main>
   <noscript><p>Enable JavaScript to roll the dice.</p></noscript>

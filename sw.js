@@ -1,5 +1,7 @@
-const CACHE = 'gift-shuffle-v2';
-const FILES = ['./','./index.html','./styles.css','./app.js','./dice.js','./icon.svg','./manifest.webmanifest'];
+const CACHE = 'gift-shuffle-v3';
+const FILES = ['./','./index.html','./styles.css','./app.js','./dice.js','./photos.js','./icon.svg','./manifest.webmanifest',
+  './SunniePhoto/IMG_2423.JPG','./SunniePhoto/IMG_2729.jpg','./SunniePhoto/IMG_4168.JPG',
+  './SunniePhoto/IMG_4219.JPG','./SunniePhoto/IMG_4293.JPG','./SunniePhoto/IMG_4712.jpeg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('gift-shuffle-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

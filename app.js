@@ -1,8 +1,16 @@
 import { ACTIONS, randomAction, makeDodecahedron, faceOrientation, transform, rotation, multiply, dot } from './dice.js';
+import { SUNNIE_PHOTOS, randomPhoto } from './photos.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('canvas'), ctx = canvas.getContext('2d');
 const die = $('die');
+const photo = $('sunnie-photo');
+// Warm the browser image cache so photos are ready when a roll finishes.
+const photoPreloads = SUNNIE_PHOTOS.map(({src}) => { const image = new Image(); image.src = src; return image; });
+photo.addEventListener('error', () => {
+  photo.hidden = true;
+  $('result-card').classList.remove('has-photo');
+});
 const geometry = makeDodecahedron();
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let orientation = multiply(rotation(-.21,.24,-.12), faceOrientation(geometry.faces[2]));
@@ -50,6 +58,8 @@ function finish(index){
   rolling=false;
   die.disabled=false;
   $('result').textContent=ACTIONS[index];
+  photo.hidden=photo.complete && photo.naturalWidth===0;
+  $('result-card').classList.toggle('has-photo',!photo.hidden);
   $('tap-hint').textContent='Tap to roll again';
   die.setAttribute('aria-label',`Roll again. Last result: ${ACTIONS[index]}`);
   $('result-card').classList.add('reveal');
@@ -61,6 +71,11 @@ function roll(){
   rolling=true;die.disabled=true;
   $('result-card').classList.remove('reveal');
   const index=randomAction();
+  const selectedPhoto=randomPhoto();
+  photo.hidden=true;
+  photo.style.objectPosition=selectedPhoto.position;
+  photo.alt=selectedPhoto.alt;
+  photo.src=selectedPhoto.src;
   const target=faceOrientation(geometry.faces[index]);
   $('result').textContent='Rolling…';
   $('tap-hint').textContent='Rolling…';

@@ -1,6 +1,6 @@
-# Gift Shuffle
+# Sunnie's Christmas
 
-A Christmas-themed, phone-friendly white elephant gift exchange die. The screen contains only a large tappable die, a short tap hint, and a prominent result below. Tap the red 12-faced die to animate a roll and reveal one of the 12 actions. Each action has an equal probability; repeated results are allowed.
+A Christmas-themed, phone-friendly white elephant gift exchange die. A small "Sunnie's Christmas" title sits above the tappable die. Each completed roll shows its action alongside a randomly selected Sunnie photo in the bottom panel. Photo choices are independent of the dice action; repeats are allowed. All 12 actions remain equally likely.
 
 ## Run locally
 
@@ -39,6 +39,7 @@ The 12 exact action strings live in `dice.js`. The 3D geometry is a mathematical
 - `index.html`, `styles.css`: responsive interface
 - `dice.js`: actions, unbiased random selection, geometry
 - `app.js`: rendering and interaction
+- `photos.js`, `SunniePhoto/`: six original photos, independent random selection, and per-photo display framing
 - `manifest.webmanifest`, `icon.svg`, `sw.js`: home-screen metadata and offline cache
 - `scripts/serve.js`: dependency-free development server
 - `tests/`: randomness boundaries, geometric correctness, and all 12 complete roll interactions using a simulated DOM/canvas
