@@ -2,13 +2,11 @@ import { ACTIONS, randomAction, makeDodecahedron, faceOrientation, transform, ro
 
 const $ = id => document.getElementById(id);
 const canvas = $('canvas'), ctx = canvas.getContext('2d');
-const die = $('die'), rollButton = $('roll');
+const die = $('die');
 const geometry = makeDodecahedron();
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let orientation = multiply(rotation(-.21,.24,-.12), faceOrientation(geometry.faces[2]));
-let rolling = false, rolls = 0;
-const list = $('actions-list');
-ACTIONS.forEach(action => { const li=document.createElement('li');li.textContent=action;list.append(li); });
+let rolling = false;
 
 function draw(matrix, bounce=0) {
   if(!ctx) return;
@@ -49,33 +47,23 @@ function draw(matrix, bounce=0) {
 }
 
 function finish(index){
-  rolling=false;rolls++;
-  die.disabled=false;rollButton.disabled=false;
-  $('result-label').textContent='YOUR NEXT MOVE';
-  $('result-number').textContent=String(index+1).padStart(2,'0')+' / 12';
+  rolling=false;
+  die.disabled=false;
   $('result').textContent=ACTIONS[index];
-  $('result-detail').textContent=index===11?'One more twist of fate. Tap to roll again.':'Make your move, then pass the turn.';
-  $('roll-label').textContent=index===11?'Roll again':'Roll the dice';
-  $('roll-help').textContent='Next player? Give it another roll.';
-  $('roll-count').textContent=rolls===1?'1 roll of holiday fate':`${rolls} rolls of holiday fate`;
-  $('tap-hint').textContent='TAP THE DIE TO ROLL AGAIN';
+  $('tap-hint').textContent='Tap to roll again';
   die.setAttribute('aria-label',`Roll again. Last result: ${ACTIONS[index]}`);
-  Array.from(list.children).forEach((li,i)=>{li.classList.toggle('current',i===index);if(i===index)li.setAttribute('aria-current','true');else li.removeAttribute('aria-current');});
   $('result-card').classList.add('reveal');
   if(navigator.vibrate&&!reducedMotion.matches)navigator.vibrate(25);
 }
 
 function roll(){
   if(rolling)return;
-  rolling=true;die.disabled=true;rollButton.disabled=true;
+  rolling=true;die.disabled=true;
   $('result-card').classList.remove('reveal');
   const index=randomAction();
   const target=faceOrientation(geometry.faces[index]);
-  $('roll-label').textContent='Rolling…';
-  $('result').textContent='A little holiday suspense…';
-  $('result-detail').textContent='Let’s see where the gifts go.';
-  $('result-label').textContent='MIXING THINGS UP';
-  $('result-number').textContent='✧';
+  $('result').textContent='Rolling…';
+  $('tap-hint').textContent='Rolling…';
   const start=performance.now(),duration=reducedMotion.matches?160:1650;
   const original=orientation;
   function frame(now){
@@ -109,7 +97,7 @@ function slerpMatrices(a,b,t){
   return [[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]];
 }
 
-die.addEventListener('click',roll);rollButton.addEventListener('click',roll);
+die.addEventListener('click',roll);
 draw(orientation);
 window.addEventListener('resize',()=>{if(!rolling)draw(orientation);});
 if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});

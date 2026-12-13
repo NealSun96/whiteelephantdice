@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { ACTIONS } from '../dice.js';
 
 test('complete app: all outcomes, animation, repeat-click guard and reduced motion',async()=>{
@@ -11,7 +12,9 @@ test('complete app: all outcomes, animation, repeat-click guard and reduced moti
     addEventListener(k,fn){this.listeners[k]=fn;},
     get classList(){const classes=this.classes;return {add:c=>classes.add(c),remove:c=>classes.delete(c),toggle:(c,on)=>on?classes.add(c):classes.delete(c)};}
   });
-  const get=id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);};
+  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  for(const match of html.matchAll(/id="([^"]+)"/g))elements.set(match[1],element());
+  const get=id=>{assert.ok(elements.has(id),`Element ${id} must exist in index.html`);return elements.get(id);};
   let currentTransform,frontLabels=[];
   const context=new Proxy({
     createRadialGradient:()=>({addColorStop(){}}),createLinearGradient:()=>({addColorStop(){}}),
@@ -30,24 +33,18 @@ test('complete app: all outcomes, animation, repeat-click guard and reduced moti
   set('crypto',{getRandomValues:buffer=>{randomCalls++;buffer[0]=nextOutcome;return buffer;}});
   try {
     await import('../app.js');
-    assert.equal(get('actions-list').children.length,12);
     for(let index=0;index<12;index++){
       nextOutcome=index;motion.matches=index%2===1;
       const before=randomCalls;
-      get(index%2?'die':'roll').listeners.click();
-      assert.equal(get('die').disabled,true);assert.equal(get('roll').disabled,true);
-      get('roll').listeners.click();assert.equal(randomCalls,before+1,'rapid second click must not consume another result');
+      get('die').listeners.click();
+      assert.equal(get('die').disabled,true);
+      get('die').listeners.click();assert.equal(randomCalls,before+1,'rapid second click must not consume another result');
       for(let frame=0;pending.length&&frame<200;frame++){
         const queue=pending;pending=[];clock+=20;frontLabels=[];queue.forEach(callback=>callback(clock));
       }
       assert.equal(pending.length,0);assert.equal(get('result').textContent,ACTIONS[index]);
-      assert.equal(get('die').disabled,false);assert.equal(get('roll').disabled,false);
-      assert.equal(get('result-number').textContent,String(index+1).padStart(2,'0')+' / 12');
+      assert.equal(get('die').disabled,false);
       assert.ok(frontLabels.includes(String(index+1).padStart(2,'0')),'front-facing die face matches result');
-      assert.equal(get('actions-list').children.filter(li=>li.attributes['aria-current']==='true').length,1);
-      assert.equal(get('actions-list').children[index].attributes['aria-current'],'true');
     }
-    assert.equal(get('roll-label').textContent,'Roll again');
-    assert.equal(get('roll-count').textContent,'12 rolls of holiday fate');
   }finally{for(const [name,descriptor] of previous){if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];}}
 });

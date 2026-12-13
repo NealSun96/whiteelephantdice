@@ -1,6 +1,6 @@
 # Gift Shuffle
 
-A Christmas-themed, phone-friendly white elephant gift exchange die. Tap the red 12-faced die or the roll button to animate a roll and reveal one of the 12 actions. Each action has an equal probability; repeated results are allowed.
+A Christmas-themed, phone-friendly white elephant gift exchange die. The screen contains only a large tappable die, a short tap hint, and a prominent result below. Tap the red 12-faced die to animate a roll and reveal one of the 12 actions. Each action has an equal probability; repeated results are allowed.
 
 ## Run locally
 
@@ -32,7 +32,7 @@ On iPhone, open the site in Safari, then use **Share → Add to Home Screen**. O
 
 Everyone starts with a gift. Agree on rounds and stealing limits, then take turns rolling. Follow the displayed action. If an action cannot be performed, roll again. The die provides actions; the group manages gifts and turns.
 
-The 12 exact action strings live in `dice.js`. The 3D geometry is a mathematical dodecahedron rendered on a 2D canvas; the selected face settles toward the viewer and matches the result card. Screen readers receive the result, keyboard users can activate either button, and reduced-motion preferences replace the spin with a brief result transition. Vibration is used only where supported.
+The 12 exact action strings live in `dice.js`. The 3D geometry is a mathematical dodecahedron rendered on a 2D canvas; the selected face settles toward the viewer and matches the result card. Screen readers receive the result, keyboard users can activate the die button, and reduced-motion preferences replace the spin with a brief result transition. Vibration is used only where supported.
 
 ## Files
 
