@@ -1,5 +1,7 @@
 # Sunnie's Christmas
 
+The Christmas scene uses locally bundled CC0 illustrations from Kitbitz / Kits Library, with decorated trees, a wreath, holly, candy canes, a snowman, and snow. See [ASSET-CREDITS.md](ASSET-CREDITS.md) for sources and licensing. Animated snowfall and ornaments respect reduced-motion settings; all decorative layers ignore taps.
+
 A Christmas-themed, phone-friendly white elephant gift exchange die. A small "Sunnie's Christmas" title sits above the tappable die. Each completed roll shows its action alongside a randomly selected Sunnie photo in the bottom panel. Photo choices are independent of the dice action; repeats are allowed. All 12 actions remain equally likely.
 
 ## Run locally

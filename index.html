@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#103d30">
+  <meta name="theme-color" content="#651b2b">
   <meta name="description" content="Tap the die to roll your next white elephant gift exchange action.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Sunnie's Christmas</title>
@@ -13,13 +13,26 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
+  <div class="christmas-scene" aria-hidden="true">
+    <div class="moon-glow"></div>
+    <img class="scene-art pine-back" src="assets/christmas/pine.svg" alt="">
+    <img class="scene-art tree-left" src="assets/christmas/christmas-tree.svg" alt="">
+    <img class="scene-art tree-right" src="assets/christmas/christmas-tree.svg" alt="">
+    <div class="snowbank snowbank-back"></div><div class="snowbank snowbank-front"></div>
+    <img class="scene-art scene-snowman" src="assets/christmas/snowman.svg" alt="">
+    <img class="scene-art scene-canes" src="assets/christmas/candy-canes.svg" alt="">
+    <div class="presents"><i class="present present-red"></i><i class="present present-gold"></i><i class="present present-green"></i></div>
+    <div class="snowfall snow-near"></div><div class="snowfall snow-far"></div>
+  </div>
+  <div class="garland" aria-hidden="true">
+    <img src="assets/christmas/holly.svg" alt=""><img src="assets/christmas/holly.svg" alt=""><img src="assets/christmas/holly.svg" alt=""><img src="assets/christmas/holly.svg" alt=""><img src="assets/christmas/holly.svg" alt=""><img src="assets/christmas/holly.svg" alt="">
+    <span class="bauble bauble-one"></span><span class="bauble bauble-two"></span><span class="bauble bauble-three"></span><span class="bauble bauble-four"></span>
+  </div>
   <div class="christmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <main class="game" aria-label="White elephant gift exchange dice">
-    <header class="title-card"><span class="holly" aria-hidden="true"><i></i><i></i><b></b></span><h1>Sunnie's Christmas</h1><span class="title-star" aria-hidden="true">✦</span></header>
+    <header class="title-card"><img class="title-wreath" src="assets/christmas/wreath.svg" alt=""><h1>Sunnie's Christmas</h1></header>
     <div class="die-stage">
-      <span class="die-sparkle sparkle-one" aria-hidden="true">✧</span>
-      <span class="die-sparkle sparkle-two" aria-hidden="true">❄</span>
-      <span class="die-sparkle sparkle-three" aria-hidden="true">✦</span>
+      <div class="snow-globe" aria-hidden="true"></div>
       <button id="die" aria-label="Roll the twelve-sided die" aria-describedby="tap-hint">
         <canvas id="canvas" width="840" height="680" aria-hidden="true"></canvas>
       </button>
