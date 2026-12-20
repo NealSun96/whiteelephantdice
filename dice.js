@@ -10,7 +10,7 @@ export const ACTIONS = Object.freeze([
   'Choose 2 players to swap gifts.',
   'Swap for a wrapped gift.',
   'Your choice: unwrap or swap.',
-  'Give Sunnie a treat!'
+  'Reroll!'
 ]);
 
 // Rejection sampling avoids the small modulo bias of a 32-bit random value.

@@ -22,7 +22,7 @@ test('offline worker caches complete small asset set and serves repeats without 
   const context={URL,Request,Response,Set,
     self:{registration:{scope},addEventListener:(name,handler)=>listeners[name]=handler,
       skipWaiting:async()=>{activated=true;},clients:{claim:async()=>{claimed=true;}}},
-    caches:{open:async()=>cache,keys:async()=>['gift-shuffle-christmas-v6','gift-shuffle-christmas-v7','unrelated-app'],delete:async key=>deleted.push(key)},
+    caches:{open:async()=>cache,keys:async()=>['gift-shuffle-christmas-v7','gift-shuffle-christmas-v8','unrelated-app'],delete:async key=>deleted.push(key)},
     fetch:async()=>{networkCalls++;return new Response('network');}
   };
   vm.runInNewContext(await readFile(new URL('../sw.js',import.meta.url),'utf8'),context);
@@ -43,5 +43,5 @@ test('offline worker caches complete small asset set and serves repeats without 
   assert.equal(networkCalls,1,'a cache miss is saved for the next request');
   responsePromise=null;request('unrelated.json');assert.equal(responsePromise,null);
   listeners.activate({waitUntil:promise=>completion=promise});await completion;
-  assert.deepEqual(deleted,['gift-shuffle-christmas-v6']);assert.ok(claimed);
+  assert.deepEqual(deleted,['gift-shuffle-christmas-v7']);assert.ok(claimed);
 });
